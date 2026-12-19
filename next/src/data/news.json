@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-undergraduate-researcher-sangwoo-lee-m",
+    "date": "2026.11",
+    "title": {
+      "ko": "이상우 학부연구생·오병훈 석사과정 연구원, 산업보안학과·융합보안학과 학술제 최우수논문상 수상",
+      "en": "Undergraduate Researcher Sangwoo Lee and M.S. student Byunghoon Oh Win Best Paper Award at the Department of Industrial Security and Department of Security Convergence Academic Conference"
+    },
+    "body": {
+      "ko": "이상우 학부연구생과 오병훈 석사과정 연구원이 「PALF: Pretraining-Aware Look-Ahead for Face Recognition Protection」 논문으로 제1회 중앙대학교 산업보안학과·융합보안학과 학술제에서 최우수논문상을 수상했습니다.",
+      "en": "Undergraduate researcher Sangwoo Lee and M.S. student Byunghoon Oh received the Best Paper Award at the Department of Industrial Security and Department of Security Convergence Academic Conference."
+    }
+  },
+  {
     "id": "2026-neurips-workshop-aiwild",
     "date": "2026.09",
     "title": {
