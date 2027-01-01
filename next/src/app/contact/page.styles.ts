@@ -7,7 +7,7 @@ import { revealChildren, revealSelf } from "@/components/ui/Reveal";
 /*
   섹션 제목은 다른 페이지와 같은 ListSection 을 쓰고, 안의 내용만 여기서 꾸민다.
   - 오시는 길: 지도 옆에 연구실 정보를 라벨 없이 글의 위계로만 정리
-  - 모집 안내: 항목을 2열 격자에 두고 위쪽 얇은 선으로만 나눈다
+  - 모집 안내: 항목을 연한 바탕 패널 하나에 2열로 담는다
 */
 
 /* ---------------- 오시는 길 ---------------- */
@@ -78,9 +78,7 @@ export const Tel = styled.p`
 `;
 
 export const EmailBlock = styled.div`
-  margin-top: 24px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  margin-top: 28px;
 `;
 
 export const Note = styled.p`
@@ -106,16 +104,21 @@ export const Lead = styled.p`
   ${revealSelf("soft", 100)}
 `;
 
-/* 항목을 2열로 채우고, 각 칸은 위쪽 선 + 작은 남색 라벨 + 내용 */
+/* 선으로 나누지 않고, 연한 바탕의 패널 하나에 항목을 2열로 담는다 */
 export const Facts = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 48px;
+  gap: 26px 48px;
   margin-top: 28px;
+  padding: 30px 34px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
   ${revealChildren("soft", { start: 180, step: 80 })}
 
   @media (max-width: 720px) {
     grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
   }
 `;
 
@@ -123,8 +126,6 @@ export const Fact = styled.div`
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
 `;
 
 export const Label = styled.span`
@@ -141,7 +142,7 @@ export const Value = styled.p`
 `;
 
 export const Footnote = styled.p`
-  margin-top: 12px;
+  margin-top: 16px;
   font-size: 0.85rem;
   line-height: 1.65;
   color: var(--subtle);
