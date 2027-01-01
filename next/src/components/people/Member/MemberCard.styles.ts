@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 
-import FadeImage from "@/components/ui/FadeImage";
+import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
 
 export const Card = styled.article`
   display: grid;
@@ -26,7 +26,7 @@ export const PhotoWrapper = styled.div`
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--surface);
+  ${imageSkeleton}
 `;
 
 export const Photo = styled(FadeImage)`

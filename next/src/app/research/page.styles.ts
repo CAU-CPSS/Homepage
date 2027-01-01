@@ -3,7 +3,7 @@
 import styled from "styled-components";
 
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
-import FadeImage from "@/components/ui/FadeImage";
+import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
 import { SectionTitle as BaseSectionTitle } from "@/components/ui/Common.styles";
 
 export const Container = styled.div`
@@ -46,6 +46,9 @@ export const ResearchSection = styled.section<{ $reverse: boolean }>`
 */
 export const ImageWrapper = styled.div<{ $from: "left" | "right" }>`
   aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  ${imageSkeleton}
+
   ${({ $from }) => revealSelf($from)}
 `;
 
