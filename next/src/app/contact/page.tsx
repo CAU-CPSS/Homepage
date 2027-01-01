@@ -1,6 +1,6 @@
 "use client";
 
-import { MdOutlineEmail } from "react-icons/md";
+import { MdOutlineEmail, MdOutlinePhone } from "react-icons/md";
 
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/ui/Reveal";
@@ -16,9 +16,6 @@ const COPY = {
     en: "How to find us, and how to apply.",
   },
   locationTitle: { ko: "오시는 길", en: "Location" },
-  address: { ko: "주소", en: "Address" },
-  tel: { ko: "전화", en: "Tel" },
-  email: { ko: "이메일", en: "Email" },
   emailNotice: {
     ko: "석·박사과정 및 학부연구생 지원 문의는 아래 이메일로 부탁드립니다.",
     en: "For graduate and undergraduate research positions, please reach out by email.",
@@ -107,15 +104,16 @@ export default function ContactPage() {
               />
             </S.MapBox>
 
-            <S.Rows>
-              <S.Label>{t(COPY.address)}</S.Label>
-              <S.Value>{t(site.address)}</S.Value>
+            <S.LabInfo>
+              <S.LabName>CAU CPSS Lab</S.LabName>
+              <S.Address>{t(site.address)}</S.Address>
+              <S.Tel>
+                <MdOutlinePhone size={15} />
+                {site.tel}
+              </S.Tel>
 
-              <S.Label>{t(COPY.tel)}</S.Label>
-              <S.Value>{site.tel}</S.Value>
-
-              <S.Label>{t(COPY.email)}</S.Label>
-              <S.Value>
+              <S.EmailBlock>
+                <S.Note>{t(COPY.emailNotice)}</S.Note>
                 <S.EmailChips>
                   {site.emails.map((email) => (
                     <Chip key={email} href={`mailto:${email}`}>
@@ -124,28 +122,32 @@ export default function ContactPage() {
                     </Chip>
                   ))}
                 </S.EmailChips>
-                <S.Note>{t(COPY.emailNotice)}</S.Note>
-              </S.Value>
-            </S.Rows>
+              </S.EmailBlock>
+            </S.LabInfo>
           </S.Location>
         </ListSection>
 
         <ListSection label={t(COPY.gradTitle)}>
           <S.Lead>{t(COPY.gradDesc)}</S.Lead>
 
-          <S.Rows>
-            <S.Label>{t(COPY.department)}</S.Label>
-            <S.Value>{t(COPY.departmentValue)}</S.Value>
-
-            <S.Label>{t(COPY.mode)}</S.Label>
-            <S.Value>{t(COPY.modeValue)}</S.Value>
-
-            <S.Label>{t(COPY.degree)}</S.Label>
-            <S.Value>{t(DEGREE_VALUE)}</S.Value>
-
-            <S.Label>{t(COPY.benefit)}</S.Label>
-            <S.Value>{t(COPY.gradBenefitValue)}</S.Value>
-          </S.Rows>
+          <S.Facts>
+            <S.Fact>
+              <S.Label>{t(COPY.department)}</S.Label>
+              <S.Value>{t(COPY.departmentValue)}</S.Value>
+            </S.Fact>
+            <S.Fact>
+              <S.Label>{t(COPY.mode)}</S.Label>
+              <S.Value>{t(COPY.modeValue)}</S.Value>
+            </S.Fact>
+            <S.Fact>
+              <S.Label>{t(COPY.degree)}</S.Label>
+              <S.Value>{t(DEGREE_VALUE)}</S.Value>
+            </S.Fact>
+            <S.Fact>
+              <S.Label>{t(COPY.benefit)}</S.Label>
+              <S.Value>{t(COPY.gradBenefitValue)}</S.Value>
+            </S.Fact>
+          </S.Facts>
 
           <S.Footnote>{t(COPY.gradFootnote)}</S.Footnote>
         </ListSection>
@@ -153,19 +155,22 @@ export default function ContactPage() {
         <ListSection label={t(COPY.ugTitle)}>
           <S.Lead>{t(COPY.ugDesc)}</S.Lead>
 
-          <S.Rows>
-            <S.Label>{t(COPY.eligibility)}</S.Label>
-            <S.Value>{t(COPY.eligibilityValue)}</S.Value>
-
-            <S.Label>{t(COPY.benefit)}</S.Label>
-            <S.Value>
-              {t(COPY.certificate)}
-              <S.DownloadLink href="/files/경력증명서.hwp" download>
-                {t(COPY.certificateDownload)}
-              </S.DownloadLink>
-              {t(COPY.certificateAfter)}
-            </S.Value>
-          </S.Rows>
+          <S.Facts>
+            <S.Fact>
+              <S.Label>{t(COPY.eligibility)}</S.Label>
+              <S.Value>{t(COPY.eligibilityValue)}</S.Value>
+            </S.Fact>
+            <S.Fact>
+              <S.Label>{t(COPY.benefit)}</S.Label>
+              <S.Value>
+                {t(COPY.certificate)}
+                <S.DownloadLink href="/files/경력증명서.hwp" download>
+                  {t(COPY.certificateDownload)}
+                </S.DownloadLink>
+                {t(COPY.certificateAfter)}
+              </S.Value>
+            </S.Fact>
+          </S.Facts>
         </ListSection>
 
         <Reveal as={S.UpdateNote}>{t(COPY.lastUpdate)}</Reveal>
