@@ -112,18 +112,40 @@ export const revealChildren = (
   name: RevealMotion = "up",
   { start = 0, step = 90, max = 8 }: { start?: number; step?: number; max?: number } = {}
 ) => css`
+  /*
+    motion() 을 "> *" 안에 중첩하면 트리거가 자식의 조상에서만 찾아져서,
+    이 요소 자신이 <Reveal> 인 경우(News 목록 등) 자식이 영영 보이지 않는다.
+    그래서 "자신이 트리거" 와 "조상이 트리거" 두 경우를 직접 적는다.
+  */
   > * {
-    ${motion(name)}
+    opacity: 0;
+  }
+
+  &[data-revealed="true"] > *,
+  [data-revealed="true"] & > * {
+    opacity: 1;
+    animation: ${frames[name]} ${DURATION} ${REVEAL_EASE} backwards;
   }
 
   ${Array.from(
     { length: max },
     (_, i) =>
-      `[data-revealed="true"] & > *:nth-child(${i + 1}), &[data-revealed="true"] > *:nth-child(${i + 1}) { animation-delay: ${start + i * step}ms; }`
+      `&[data-revealed="true"] > *:nth-child(${i + 1}), [data-revealed="true"] & > *:nth-child(${i + 1}) { animation-delay: ${start + i * step}ms; }`
   ).join("\n")}
 
-  [data-revealed="true"] & > *:nth-child(n + ${max + 1}),
-  &[data-revealed="true"] > *:nth-child(n + ${max + 1}) {
+  &[data-revealed="true"] > *:nth-child(n + ${max + 1}),
+  [data-revealed="true"] & > *:nth-child(n + ${max + 1}) {
     animation-delay: ${start + max * step}ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > * {
+      opacity: 1;
+    }
+
+    &[data-revealed="true"] > *,
+    [data-revealed="true"] & > * {
+      animation: none;
+    }
   }
 `;
