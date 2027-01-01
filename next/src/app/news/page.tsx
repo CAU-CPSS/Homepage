@@ -26,18 +26,18 @@ export default function NewsPage() {
         {newsItems.length === 0 ? (
           <S.Empty>{t(ui.preparingDesc)}</S.Empty>
         ) : (
-          <S.List>
+          <Reveal as={S.List}>
             {newsItems.map((item) => (
-              <Reveal as={S.Item} key={item.id} id={item.id}>
+              <S.Item key={item.id} id={item.id}>
                 <S.Date>{item.date}</S.Date>
 
                 <S.Body>
                   <S.Title>{t(item.title)}</S.Title>
                   <S.Text>{t(item.body)}</S.Text>
                 </S.Body>
-              </Reveal>
+              </S.Item>
             ))}
-          </S.List>
+          </Reveal>
         )}
       </PageContainer>
     </>

@@ -2,16 +2,25 @@
 
 import styled from "styled-components";
 
+import { SectionHeader } from "@/components/ui/Common.styles";
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+
 export const Section = styled.section`
   margin-bottom: 72px;
 
   &:last-child {
     margin-bottom: 0;
   }
+
+  ${SectionHeader} {
+    ${revealSelf("soft")}
+  }
 `;
 
+/* 글 목록: 줄이 많으므로 짧게 떠오르고 간격도 촘촘하게 */
 export const List = styled.ol`
   list-style: none;
+  ${revealChildren("soft", { start: 100, step: 60 })}
 `;
 
 export const Item = styled.li`
@@ -26,7 +35,6 @@ export const Item = styled.li`
     padding: 20px 0;
   }
 `;
-
 
 export const Body = styled.div`
   display: flex;

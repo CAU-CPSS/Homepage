@@ -8,7 +8,6 @@ import Reveal from "@/components/ui/Reveal";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import {
   PageContainer,
-  Section,
   SectionHeader,
   SectionLabel,
 } from "@/components/ui/Common.styles";
@@ -107,7 +106,7 @@ export default function ProfessorPage() {
           const grid = section.layout === "grid";
 
           return (
-            <Reveal as={Section} key={section.id} id={section.id}>
+            <Reveal as={S.Section} key={section.id} id={section.id}>
               <SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
               </SectionHeader>

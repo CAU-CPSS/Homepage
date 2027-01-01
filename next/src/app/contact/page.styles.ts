@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+
 export const Top = styled.section`
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -33,6 +35,9 @@ export const MapBox = styled.div`
       height: 280px;
     }
   }
+
+  /* 지도가 먼저 자리 잡고 */
+  ${revealSelf("soft")}
 `;
 
 /* 카드로 감싸지 않고 지도 옆에 글로만 둔다 */
@@ -40,6 +45,9 @@ export const ContactBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 28px;
+
+  /* 연구실 정보 → 이메일 순으로 뒤따른다 */
+  ${revealChildren("soft", { start: 180, step: 140 })}
 `;
 
 export const LabInfo = styled.div`
@@ -148,6 +156,9 @@ export const Section = styled.section`
       grid-column: 1;
     }
   }
+
+  /* 모집 제목 → 설명 → 표 → 주석 순서로 */
+  ${revealChildren("soft", { step: 90 })}
 `;
 
 export const SectionTitle = styled.h3`
@@ -207,4 +218,6 @@ export const UpdateNote = styled.p`
   margin-top: 24px;
   font-size: 0.82rem;
   color: var(--subtle);
+
+  ${revealSelf("soft")}
 `;

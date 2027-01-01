@@ -2,6 +2,9 @@
 
 import styled from "styled-components";
 
+import { Section as BaseSection, SectionHeader } from "@/components/ui/Common.styles";
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+
 export const Profile = styled.section`
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -14,6 +17,11 @@ export const Profile = styled.section`
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  /* 사진 옆 소개 글은 이름부터 한 줄씩 이어서 나온다 */
+  > div:last-child {
+    ${revealChildren("soft", { start: 150, step: 80 })}
   }
 `;
 
@@ -33,6 +41,8 @@ export const Photo = styled.img`
   object-fit: cover;
   object-position: top;
   display: block;
+  /* 액자(테두리)는 그대로 두고 사진만 살짝 줌아웃되며 나타난다 */
+  ${revealSelf("zoom")}
 `;
 
 export const Name = styled.h2`
@@ -120,6 +130,12 @@ export const InterestTag = styled.span`
 
 /* ---------------- 약력 섹션 ---------------- */
 
+export const Section = styled(BaseSection)`
+  ${SectionHeader} {
+    ${revealSelf("soft")}
+  }
+`;
+
 export const EntryList = styled.ul<{ $grid?: boolean }>`
   list-style: none;
   display: grid;
@@ -129,6 +145,8 @@ export const EntryList = styled.ul<{ $grid?: boolean }>`
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
   }
+
+  ${revealChildren("soft", { start: 100, step: 60 })}
 `;
 
 export const Entry = styled.li<{ $grid?: boolean }>`

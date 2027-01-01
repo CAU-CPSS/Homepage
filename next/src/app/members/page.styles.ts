@@ -2,11 +2,18 @@
 
 import styled from "styled-components";
 
+import { SectionHeader } from "@/components/ui/Common.styles";
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+
 export const Section = styled.section`
   margin-bottom: 56px;
 
   &:last-child {
     margin-bottom: 0;
+  }
+
+  ${SectionHeader} {
+    ${revealSelf("soft")}
   }
 `;
 
@@ -19,4 +26,7 @@ export const Grid = styled.div<{ $single?: boolean }>`
   @media (max-width: 820px) {
     grid-template-columns: 1fr;
   }
+
+  /* 사람 카드: 섹션 제목 다음에 한 장씩 떠오른다 */
+  ${revealChildren("up", { start: 120, step: 90 })}
 `;

@@ -2,10 +2,12 @@
 
 import styled from "styled-components";
 
+import { revealChildren } from "@/components/ui/Reveal";
 
-
+/* 소식 타임라인: 날짜가 있는 왼쪽에서 한 건씩 들어온다 */
 export const List = styled.ol`
   list-style: none;
+  ${revealChildren("left", { step: 110 })}
 `;
 
 export const Item = styled.li`
@@ -36,7 +38,6 @@ export const Item = styled.li`
   }
 `;
 
-
 export const Date = styled.span`
   font-family: var(--font-montserrat), sans-serif;
   padding-top: 2px;
@@ -46,7 +47,6 @@ export const Date = styled.span`
   color: var(--navy-700);
   white-space: nowrap;
 `;
-
 
 export const Body = styled.div``;
 
