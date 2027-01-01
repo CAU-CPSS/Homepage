@@ -4,28 +4,35 @@ import styled from "styled-components";
 
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
 
-export const Top = styled.section`
+/*
+  다른 페이지(Professor·News)와 같은 어휘로 맞춘다.
+  섹션 제목은 ListSection, 정보는 "왼쪽 남색 라벨 열 + 오른쪽 내용" 행으로 둔다.
+*/
+
+/* ---------------- 오시는 길 ---------------- */
+
+export const Location = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
-  margin-bottom: 80px;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
     gap: 28px;
-    margin-bottom: 56px;
   }
 `;
 
 export const MapBox = styled.div`
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface);
+  ${revealSelf("soft", 100)}
 
   iframe {
     width: 100%;
-    height: 360px;
+    height: 340px;
     border: 0;
     display: block;
   }
@@ -35,150 +42,72 @@ export const MapBox = styled.div`
       height: 280px;
     }
   }
-
-  /* 지도가 먼저 자리 잡고 */
-  ${revealSelf("soft")}
-`;
-
-/* 카드로 감싸지 않고 지도 옆에 글로만 둔다 */
-export const ContactBox = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-
-  /* 연구실 정보 → 이메일 순으로 뒤따른다 */
-  ${revealChildren("soft", { start: 180, step: 140 })}
-`;
-
-export const LabInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-`;
-
-export const LabName = styled.h2`
-  font-family: var(--font-montserrat), var(--font-pretendard), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-`;
-
-export const InfoLine = styled.p`
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--body);
-
-  svg {
-    flex-shrink: 0;
-    margin-top: 4px;
-    color: var(--navy-600);
-  }
-`;
-
-export const EmailBlock = styled.div`
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-`;
-
-export const EmailNotice = styled.p`
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--muted);
 `;
 
 export const EmailChips = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
 `;
 
-export const Sections = styled.div`
-  border-bottom: 1px solid var(--line);
-`;
-
-/*
-  모집 안내 한 건. 카드 대신 위쪽 선으로만 나누고,
-  제목은 왼쪽 열에 두고 나머지 내용은 오른쪽 열에 쌓는다.
-*/
-export const Section = styled.section`
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  column-gap: 48px;
-  padding: 40px 0;
-  border-top: 1px solid var(--line);
-
-  > * {
-    grid-column: 2;
-  }
-
-  > h3 {
-    grid-column: 1;
-    grid-row: 1 / span 4;
-  }
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    padding: 32px 0;
-
-    > h3 {
-      grid-column: 1;
-      grid-row: auto;
-    }
-
-    > * {
-      grid-column: 1;
-    }
-  }
-
-  /* 모집 제목 → 설명 → 표 → 주석 순서로 */
-  ${revealChildren("soft", { step: 90 })}
-`;
-
-export const SectionTitle = styled.h3`
-  margin-bottom: 12px;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-`;
-
-export const Desc = styled.p`
-  font-size: 0.94rem;
-  line-height: 1.7;
-  color: var(--muted);
-  margin-bottom: 20px;
-`;
-
-export const InfoGrid = styled.dl`
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 12px 16px;
-  align-items: baseline;
-`;
-
-export const InfoLabel = styled.dt`
+export const Note = styled.p`
+  margin-top: 12px;
   font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--subtle);
-  letter-spacing: 0.02em;
+  line-height: 1.65;
+  color: var(--muted);
 `;
 
-export const InfoValue = styled.dd`
+/* ---------------- 모집 안내 ---------------- */
+
+export const Lead = styled.p`
+  max-width: 720px;
+  margin-bottom: 24px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--body);
+  ${revealSelf("soft", 100)}
+`;
+
+/* ---------------- 공통 행 ---------------- */
+
+/** 라벨·값이 번갈아 오는 dl. 라벨 열은 Professor·News 의 날짜 열과 같은 폭이다. */
+export const Rows = styled.dl`
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 18px 24px;
+  align-items: baseline;
+  ${revealChildren("soft", { start: 160, step: 60 })}
+
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+
+    dd + dt {
+      margin-top: 14px;
+    }
+  }
+`;
+
+export const Label = styled.dt`
+  font-family: var(--font-montserrat), var(--font-pretendard), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-600);
+  white-space: nowrap;
+`;
+
+export const Value = styled.dd`
   font-size: 0.94rem;
   line-height: 1.65;
-  color: var(--body);
+  color: var(--ink);
 `;
 
 export const Footnote = styled.p`
-  margin-top: 20px;
+  margin-top: 24px;
   font-size: 0.85rem;
   line-height: 1.65;
   color: var(--subtle);
+  ${revealSelf("soft", 400)}
 `;
 
 export const DownloadLink = styled.a`
@@ -192,8 +121,8 @@ export const DownloadLink = styled.a`
   }
 `;
 
+/* 바로 위 섹션의 아래 여백이 이미 있으므로 따로 띄우지 않는다 */
 export const UpdateNote = styled.p`
-  margin-top: 24px;
   font-size: 0.82rem;
   color: var(--subtle);
 

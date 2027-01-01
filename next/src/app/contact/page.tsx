@@ -1,9 +1,10 @@
 "use client";
 
-import { MdOutlineEmail, MdOutlineLocationOn, MdOutlinePhone } from "react-icons/md";
+import { MdOutlineEmail } from "react-icons/md";
 
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/ui/Reveal";
+import ListSection from "@/components/ui/ListSection";
 import * as S from "./page.styles";
 import { Chip, PageContainer } from "@/components/ui/Common.styles";
 import { site } from "@/content/site";
@@ -14,6 +15,10 @@ const COPY = {
     ko: "연구실 위치와 지원 문의 안내입니다.",
     en: "How to find us, and how to apply.",
   },
+  locationTitle: { ko: "오시는 길", en: "Location" },
+  address: { ko: "주소", en: "Address" },
+  tel: { ko: "전화", en: "Tel" },
+  email: { ko: "이메일", en: "Email" },
   emailNotice: {
     ko: "석·박사과정 및 학부연구생 지원 문의는 아래 이메일로 부탁드립니다.",
     en: "For graduate and undergraduate research positions, please reach out by email.",
@@ -90,85 +95,78 @@ export default function ContactPage() {
       <Header title="Contact" description={t(COPY.headerDesc)} />
 
       <PageContainer>
-        <Reveal as={S.Top}>
-          <S.MapBox>
-            <iframe
-              title="CPSS Lab location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3368.926266213087!2d126.95359214246679!3d37.5036051109099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca19bfd1c0bb1%3A0xee902db348af57fd!2z7KSR7JWZ64yA7ZWZ6rWQIDEwMOyjvOuFhOq4sOuFkOq0gCgzMTDqtIAp!5e0!3m2!1sko!2skr!4v1774181259955!5m2!1sko!2skr"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </S.MapBox>
+        <ListSection label={t(COPY.locationTitle)}>
+          <S.Location>
+            <S.MapBox>
+              <iframe
+                title="CPSS Lab location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3368.926266213087!2d126.95359214246679!3d37.5036051109099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca19bfd1c0bb1%3A0xee902db348af57fd!2z7KSR7JWZ64yA7ZWZ6rWQIDEwMOyjvOuFhOq4sOuFkOq0gCgzMTDqtIAp!5e0!3m2!1sko!2skr!4v1774181259955!5m2!1sko!2skr"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </S.MapBox>
 
-          <S.ContactBox>
-            <S.LabInfo>
-              <S.LabName>CAU CPSS Lab</S.LabName>
-              <S.InfoLine>
-                <MdOutlineLocationOn size={16} />
-                {t(site.address)}
-              </S.InfoLine>
-              <S.InfoLine>
-                <MdOutlinePhone size={16} />
-                {site.tel}
-              </S.InfoLine>
-            </S.LabInfo>
+            <S.Rows>
+              <S.Label>{t(COPY.address)}</S.Label>
+              <S.Value>{t(site.address)}</S.Value>
 
-            <S.EmailBlock>
-              <S.EmailNotice>{t(COPY.emailNotice)}</S.EmailNotice>
-              <S.EmailChips>
-                {site.emails.map((email) => (
-                  <Chip key={email} href={`mailto:${email}`}>
-                    <MdOutlineEmail size={15} />
-                    {email}
-                  </Chip>
-                ))}
-              </S.EmailChips>
-            </S.EmailBlock>
-          </S.ContactBox>
-        </Reveal>
+              <S.Label>{t(COPY.tel)}</S.Label>
+              <S.Value>{site.tel}</S.Value>
 
-        <S.Sections>
-          <Reveal as={S.Section}>
-            <S.SectionTitle>{t(COPY.gradTitle)}</S.SectionTitle>
-            <S.Desc>{t(COPY.gradDesc)}</S.Desc>
+              <S.Label>{t(COPY.email)}</S.Label>
+              <S.Value>
+                <S.EmailChips>
+                  {site.emails.map((email) => (
+                    <Chip key={email} href={`mailto:${email}`}>
+                      <MdOutlineEmail size={15} />
+                      {email}
+                    </Chip>
+                  ))}
+                </S.EmailChips>
+                <S.Note>{t(COPY.emailNotice)}</S.Note>
+              </S.Value>
+            </S.Rows>
+          </S.Location>
+        </ListSection>
 
-            <S.InfoGrid>
-              <S.InfoLabel>{t(COPY.department)}</S.InfoLabel>
-              <S.InfoValue>{t(COPY.departmentValue)}</S.InfoValue>
+        <ListSection label={t(COPY.gradTitle)}>
+          <S.Lead>{t(COPY.gradDesc)}</S.Lead>
 
-              <S.InfoLabel>{t(COPY.mode)}</S.InfoLabel>
-              <S.InfoValue>{t(COPY.modeValue)}</S.InfoValue>
+          <S.Rows>
+            <S.Label>{t(COPY.department)}</S.Label>
+            <S.Value>{t(COPY.departmentValue)}</S.Value>
 
-              <S.InfoLabel>{t(COPY.degree)}</S.InfoLabel>
-              <S.InfoValue>{t(DEGREE_VALUE)}</S.InfoValue>
+            <S.Label>{t(COPY.mode)}</S.Label>
+            <S.Value>{t(COPY.modeValue)}</S.Value>
 
-              <S.InfoLabel>{t(COPY.benefit)}</S.InfoLabel>
-              <S.InfoValue>{t(COPY.gradBenefitValue)}</S.InfoValue>
-            </S.InfoGrid>
+            <S.Label>{t(COPY.degree)}</S.Label>
+            <S.Value>{t(DEGREE_VALUE)}</S.Value>
 
-            <S.Footnote>{t(COPY.gradFootnote)}</S.Footnote>
-          </Reveal>
+            <S.Label>{t(COPY.benefit)}</S.Label>
+            <S.Value>{t(COPY.gradBenefitValue)}</S.Value>
+          </S.Rows>
 
-          <Reveal as={S.Section}>
-            <S.SectionTitle>{t(COPY.ugTitle)}</S.SectionTitle>
-            <S.Desc>{t(COPY.ugDesc)}</S.Desc>
+          <S.Footnote>{t(COPY.gradFootnote)}</S.Footnote>
+        </ListSection>
 
-            <S.InfoGrid>
-              <S.InfoLabel>{t(COPY.eligibility)}</S.InfoLabel>
-              <S.InfoValue>{t(COPY.eligibilityValue)}</S.InfoValue>
+        <ListSection label={t(COPY.ugTitle)}>
+          <S.Lead>{t(COPY.ugDesc)}</S.Lead>
 
-              <S.InfoLabel>{t(COPY.benefit)}</S.InfoLabel>
-              <S.InfoValue>
-                {t(COPY.certificate)}
-                <S.DownloadLink href="/files/경력증명서.hwp" download>
-                  {t(COPY.certificateDownload)}
-                </S.DownloadLink>
-                {t(COPY.certificateAfter)}
-              </S.InfoValue>
-            </S.InfoGrid>
-          </Reveal>
-        </S.Sections>
+          <S.Rows>
+            <S.Label>{t(COPY.eligibility)}</S.Label>
+            <S.Value>{t(COPY.eligibilityValue)}</S.Value>
+
+            <S.Label>{t(COPY.benefit)}</S.Label>
+            <S.Value>
+              {t(COPY.certificate)}
+              <S.DownloadLink href="/files/경력증명서.hwp" download>
+                {t(COPY.certificateDownload)}
+              </S.DownloadLink>
+              {t(COPY.certificateAfter)}
+            </S.Value>
+          </S.Rows>
+        </ListSection>
 
         <Reveal as={S.UpdateNote}>{t(COPY.lastUpdate)}</Reveal>
       </PageContainer>
