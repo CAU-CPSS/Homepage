@@ -67,7 +67,7 @@ next/
     │   │   └── professor/  # Professor profile
     │   ├── news/
     │   ├── publications/
-    │   └── research/
+    │   ├── research/
     │   └── page.tsx        # HomePage
     │   └── globals.css     # Design tokens (colors, radii, shadows) + base styles
     │   └── ...
