@@ -9,7 +9,7 @@ import {
   SectionCount,
   SectionLabel,
 } from "@/components/ui/Common.styles";
-import { useT, type Localized } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 
 interface Publication {
   people: string;
@@ -17,24 +17,13 @@ interface Publication {
   details: string;
 }
 
-const SECTIONS: { key: string; label: Localized }[] = [
-  {
-    key: "international",
-    label: { ko: "국제 학술지", en: "International Journals" },
-  },
-  {
-    key: "conferences",
-    label: {
-      ko: "국제 학술대회 (Peer-Reviewed)",
-      en: "Peer-Reviewed International Conferences",
-    },
-  },
-  { key: "domestic", label: { ko: "국내 학술지", en: "Domestic Journals" } },
-  { key: "others", label: { ko: "그 외", en: "Others" } },
-  {
-    key: "domesticOthers",
-    label: { ko: "기타 국내 업적", en: "Other Domestic Publications" },
-  },
+// 섹션 이름은 한국어 화면에서도 영어로 둔다
+const SECTIONS: { key: string; label: string }[] = [
+  { key: "international", label: "International Journals" },
+  { key: "conferences", label: "Peer-Reviewed International Conferences" },
+  { key: "domestic", label: "Domestic Journals" },
+  { key: "others", label: "Others" },
+  { key: "domesticOthers", label: "Other Domestic Publications" },
 ];
 
 const COPY = {
@@ -59,7 +48,7 @@ export default function PublicationsPage() {
           return (
             <Reveal as={S.Section} key={section.key}>
               <S.SectionHeader>
-                <SectionLabel>{t(section.label)}</SectionLabel>
+                <SectionLabel>{section.label}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
               </S.SectionHeader>
 
