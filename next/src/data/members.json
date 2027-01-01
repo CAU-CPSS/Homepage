@@ -70,29 +70,29 @@
                 "Natural Language Processing"
             ],
             "photo": "ms_bho.jpg"
+        },
+        {
+            "name": {
+                "ko": "김민혁",
+                "en": "Minhyuk Kim"
+            },
+            "degree": {
+                "ko": "석사과정",
+                "en": "Master degree course student"
+            },
+            "major": {
+                "ko": "중앙대학교 융합보안학과",
+                "en": "Security Convergence, CAU"
+            },
+            "interests": [
+                "Trustworthy LLM & Agent Security",
+                "SLM · On-Device AI Security",
+                "Physical AI & CPS Security"
+            ],
+            "photo": "ur_mhk.jpg"
         }
     ],
     "undergraduate": [
-        {
-            "name": {
-                "ko": "박준영",
-                "en": "Junyoung Park"
-            },
-            "degree": {
-                "ko": "학부연구생",
-                "en": "Undergraduate researcher"
-            },
-            "major": {
-                "ko": "중앙대학교 예술공학부",
-                "en": "Art & Technology, CAU"
-            },
-            "interests": [
-                "Large Language Model Safety",
-                "Adversarial Robustness",
-                "Trustworthy AI"
-            ],
-            "photo": "ur_jyp.jpg"
-        },
         {
             "name": {
                 "ko": "기태린",
@@ -132,26 +132,6 @@
                 "Cyber-Physical System"
             ],
             "photo": "ur_swl.jpg"
-        },
-        {
-            "name": {
-                "ko": "김민혁",
-                "en": "Minhyuk Kim"
-            },
-            "degree": {
-                "ko": "학부연구생",
-                "en": "Undergraduate researcher"
-            },
-            "major": {
-                "ko": "",
-                "en": ""
-            },
-            "interests": [
-                "Trustworthy LLM & Agent Security",
-                "SLM · On-Device AI Security",
-                "Physical AI & CPS Security"
-            ],
-            "photo": "ur_mhk.jpg"
         }
     ]
 }
