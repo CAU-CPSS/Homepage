@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { animateWhileVisible } from "@/components/home/animateWhileVisible";
+
 interface Particle {
   x: number;
   y: number;
@@ -42,7 +44,6 @@ export default function ResearchBackground() {
     let particles: Particle[] = [];
     let mouseX = -9999;
     let mouseY = -9999;
-    let raf = 0;
 
     const resize = () => {
       W = canvas.offsetWidth;
@@ -106,8 +107,6 @@ export default function ResearchBackground() {
     window.addEventListener("resize", onResize);
 
     const draw = () => {
-      raf = requestAnimationFrame(draw);
-
       ctx.fillStyle = BG_COLOR;
       ctx.fillRect(0, 0, W, H);
 
@@ -187,10 +186,10 @@ export default function ResearchBackground() {
       }
     };
 
-    draw();
+    const stop = animateWhileVisible(canvas, draw);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("touchmove", onTouchMove);
