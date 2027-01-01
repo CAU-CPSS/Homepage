@@ -2,16 +2,12 @@
 
 import styled from "styled-components";
 
-export const Section = styled.section`
-  margin-bottom: 72px;
+import { revealChildren } from "@/components/ui/Reveal";
 
-  &:last-child {
-    margin-bottom: 0;
-  }
-`;
-
+/* News 목록과 같은 모양이므로 움직임도 같게: 왼쪽에서 한 건씩, 섹션 제목 다음에 */
 export const List = styled.ol`
   list-style: none;
+  ${revealChildren("left", { start: 100, step: 110 })}
 `;
 
 export const Item = styled.li`
@@ -26,7 +22,6 @@ export const Item = styled.li`
     padding: 20px 0;
   }
 `;
-
 
 export const Body = styled.div`
   display: flex;

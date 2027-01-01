@@ -76,9 +76,6 @@ export const navigation: NavNode[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** People 드롭다운은 /members 와 /alumni 두 경로를 함께 활성화 판정해야 한다. */
-export const peoplePathPrefixes = ["/members", "/alumni"];
-
 /** 여러 페이지에서 반복되는 짧은 UI 문구 모음. */
 export const ui = {
   viewMore: { ko: "자세히 보기", en: "View More" },

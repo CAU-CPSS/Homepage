@@ -295,16 +295,3 @@ export const PanelFoot = styled.div`
   padding: 18px 20px 22px;
   border-top: 1px solid var(--line);
 `;
-
-export const PanelFootName = styled.p`
-  margin-top: 14px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--navy-800);
-`;
-
-export const PanelFootDesc = styled.p`
-  margin-top: 2px;
-  font-size: 0.78rem;
-  color: var(--subtle);
-`;

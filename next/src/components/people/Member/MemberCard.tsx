@@ -1,5 +1,6 @@
 "use client";
 
+import { Tag } from "@/components/ui/Common.styles";
 import * as S from "./MemberCard.styles";
 import { useT, type Localized } from "@/lib/i18n";
 
@@ -43,7 +44,7 @@ export default function MemberCard({ member }: MemberCardProps) {
         {interests.length > 0 && (
           <S.InterestList>
             {interests.map((interest) => (
-              <S.InterestTag key={interest}>{interest}</S.InterestTag>
+              <Tag key={interest}>{interest}</Tag>
             ))}
           </S.InterestList>
         )}

@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import styled from "styled-components";
 
+import { animateWhileVisible } from "@/components/home/animateWhileVisible";
+
 const Canvas = styled.canvas`
   display: block;
   position: absolute;
@@ -64,7 +66,6 @@ export default function HeroBackground() {
     const safeCanvas = canvas;
     let W = 0, H = 0, dpr = 1;
     let cars: Car[] = [];
-    let animId: number;
 
     const rr = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -264,17 +265,15 @@ export default function HeroBackground() {
       cars.forEach(drawLidar);
       cars.filter(c => c.type === "ego").forEach(drawDetection);
       cars.forEach(drawCar);
-
-      animId = requestAnimationFrame(tick);
     }
 
     const ro = new ResizeObserver(resize);
     ro.observe(safeCanvas);
     resize();
-    tick();
+    const stop = animateWhileVisible(safeCanvas, tick);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stop();
       ro.disconnect();
     };
   }, []);

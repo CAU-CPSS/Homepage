@@ -3,7 +3,7 @@
     "id": "cps-safety",
     "index": "01",
     "title": "CPS & Safety",
-    "image": "/images/research-1.png",
+    "image": "/images/research-1.webp",
     "subtitle": {
       "ko": "사이버물리시스템의 안전성·실시간성",
       "en": "Safety and Real-Time Guarantees for Cyber-Physical Systems"
@@ -28,7 +28,7 @@
     "id": "physical-ai",
     "index": "02",
     "title": "Physical AI",
-    "image": "/images/research-3.png",
+    "image": "/images/research-3.webp",
     "subtitle": {
       "ko": "물리 세계에서 동작하는 AI 시스템",
       "en": "AI That Acts in the Physical World"
@@ -53,7 +53,7 @@
     "id": "ai-security-privacy",
     "index": "03",
     "title": "AI Security & Privacy",
-    "image": "/images/research-2.png",
+    "image": "/images/research-2.webp",
     "subtitle": {
       "ko": "AI 모델과 데이터의 보안·프라이버시",
       "en": "Security and Privacy for AI Models and Data"

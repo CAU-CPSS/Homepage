@@ -3,16 +3,12 @@
 import { useState } from "react";
 
 import Header from "@/components/layout/Header";
+import ListSection from "@/components/ui/ListSection";
 import AlumniCard, { type AlumniData } from "@/components/people/Alumni/AlumniCard";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import alumni from "@/data/alumni.json";
 import * as S from "./page.styles";
-import {
-  PageContainer,
-  SectionCount,
-  SectionHeader,
-  SectionLabel,
-} from "@/components/ui/Common.styles";
+import { PageContainer } from "@/components/ui/Common.styles";
 import { useT, type Localized } from "@/lib/i18n";
 
 const SECTIONS: { key: string; label: Localized }[] = [
@@ -64,11 +60,12 @@ export default function AlumniPage() {
             .map(({ item }) => item);
 
           return (
-            <S.Section key={section.key}>
-              <SectionHeader>
-                <SectionLabel>{t(section.label)}</SectionLabel>
-                <SectionCount>{items.length}</SectionCount>
-
+            <ListSection
+              key={section.key}
+              label={t(section.label)}
+              count={items.length}
+              compact
+              actions={
                 <S.SortSelect
                   aria-label={t({ ko: "정렬 순서", en: "Sort order" })}
                   value={order}
@@ -85,14 +82,14 @@ export default function AlumniPage() {
                     </option>
                   ))}
                 </S.SortSelect>
-              </SectionHeader>
-
+              }
+            >
               <S.Grid>
                 {sorted.map((a) => (
                   <AlumniCard key={`${a.name.en}-${a.year}`} alumni={a} />
                 ))}
               </S.Grid>
-            </S.Section>
+            </ListSection>
           );
         })}
       </PageContainer>

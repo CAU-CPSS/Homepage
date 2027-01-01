@@ -2,79 +2,87 @@
 
 import styled from "styled-components";
 
-export const Top = styled.section`
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+
+/*
+  섹션 제목은 다른 페이지와 같은 ListSection 을 쓰고, 안의 내용만 여기서 꾸민다.
+  - 오시는 길: 지도 옆에 연구실 정보를 라벨 없이 글의 위계로만 정리
+  - 모집 안내: 항목을 연한 바탕 패널 하나에 2열로 담는다
+*/
+
+/* ---------------- 오시는 길 ---------------- */
+
+export const Location = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 24px;
-  margin-bottom: 56px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 `;
 
 export const MapBox = styled.div`
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   overflow: hidden;
-  min-height: 320px;
   background: var(--surface);
+  ${revealSelf("soft", 100)}
 
   iframe {
     width: 100%;
-    height: 100%;
-    min-height: 320px;
+    height: 340px;
     border: 0;
     display: block;
   }
-`;
 
-export const ContactBox = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
+  @media (max-width: 900px) {
+    iframe {
+      height: 260px;
+    }
+  }
 `;
 
 export const LabInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  ${revealChildren("soft", { start: 180, step: 90 })}
 `;
 
-export const LabName = styled.h2`
+export const LabName = styled.h3`
   font-family: var(--font-montserrat), var(--font-pretendard), sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 `;
 
-export const InfoLine = styled.p`
+export const Address = styled.p`
+  margin-top: 14px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--body);
+`;
+
+export const Tel = styled.p`
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin-top: 8px;
+  font-size: 0.94rem;
   color: var(--body);
 
   svg {
-    flex-shrink: 0;
-    margin-top: 4px;
     color: var(--navy-600);
   }
 `;
 
 export const EmailBlock = styled.div`
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  margin-top: 28px;
 `;
 
-export const EmailNotice = styled.p`
-  font-size: 0.86rem;
+export const Note = styled.p`
+  font-size: 0.88rem;
   line-height: 1.65;
   color: var(--muted);
 `;
@@ -83,97 +91,62 @@ export const EmailChips = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 `;
 
-export const EmailChip = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--body);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
-    color 0.2s var(--ease);
+/* ---------------- 모집 안내 ---------------- */
 
-  &:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-  }
+export const Lead = styled.p`
+  max-width: 760px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  ${revealSelf("soft", 100)}
 `;
 
-export const Sections = styled.div`
+/* 선으로 나누지 않고, 연한 바탕의 패널 하나에 항목을 2열로 담는다 */
+export const Facts = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 26px 48px;
+  margin-top: 28px;
+  padding: 30px 34px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  ${revealChildren("soft", { start: 180, step: 80 })}
 
-  @media (max-width: 900px) {
+  @media (max-width: 720px) {
     grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
   }
 `;
 
-export const Section = styled.section`
+export const Fact = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: #ffffff;
-  box-shadow: var(--shadow-sm);
+  gap: 6px;
 `;
 
-
-export const SectionTitle = styled.h3`
-  margin-bottom: 10px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-`;
-
-
-export const Desc = styled.p`
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: var(--muted);
-  margin-bottom: 20px;
-`;
-
-export const InfoGrid = styled.dl`
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 12px 16px;
-  align-items: baseline;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-`;
-
-export const InfoLabel = styled.dt`
+export const Label = styled.span`
+  font-family: var(--font-montserrat), var(--font-pretendard), sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--subtle);
-  letter-spacing: 0.02em;
+  color: var(--navy-600);
 `;
 
-export const InfoValue = styled.dd`
-  font-size: 0.88rem;
+export const Value = styled.p`
+  font-size: 0.94rem;
   line-height: 1.65;
-  color: var(--body);
+  color: var(--ink);
 `;
 
 export const Footnote = styled.p`
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--line);
-  font-size: 0.8rem;
+  margin-top: 16px;
+  font-size: 0.85rem;
   line-height: 1.65;
   color: var(--subtle);
+  ${revealSelf("soft", 500)}
 `;
 
 export const DownloadLink = styled.a`
@@ -187,9 +160,10 @@ export const DownloadLink = styled.a`
   }
 `;
 
+/* 바로 위 섹션의 아래 여백이 이미 있으므로 따로 띄우지 않는다 */
 export const UpdateNote = styled.p`
-  margin-top: 36px;
-  text-align: right;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--subtle);
+
+  ${revealSelf("soft")}
 `;

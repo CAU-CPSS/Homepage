@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import ProjectCard from "@/components/home/Project/ProjectCard";
+import { Tag } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
 import { projects, researchAreas } from "@/content/data";
 import { useT } from "@/lib/i18n";
@@ -58,12 +60,12 @@ export default function ResearchPage() {
             key={area.id}
             id={area.id}
             $reverse={i % 2 === 1}
-            $visible={visible[i]}
+            data-revealed={visible[i]}
             ref={(el) => {
               refs.current[i] = el;
             }}
           >
-            <S.ImageWrapper>
+            <S.ImageWrapper $from={i % 2 === 1 ? "right" : "left"}>
               <S.Image src={area.image} alt={area.title} />
             </S.ImageWrapper>
 
@@ -74,7 +76,7 @@ export default function ResearchPage() {
 
               <S.Keywords>
                 {area.keywords.map((keyword) => (
-                  <S.Keyword key={keyword}>{keyword}</S.Keyword>
+                  <Tag key={keyword}>{keyword}</Tag>
                 ))}
               </S.Keywords>
 
@@ -89,7 +91,7 @@ export default function ResearchPage() {
           </S.ResearchSection>
         ))}
 
-        <S.ProjectsSection id="projects">
+        <Reveal as={S.ProjectsSection} id="projects">
           <S.SectionTitle>Projects</S.SectionTitle>
           <S.SectionLead>{t(COPY.projects)}</S.SectionLead>
 
@@ -98,7 +100,7 @@ export default function ResearchPage() {
               <ProjectCard key={i} {...project} />
             ))}
           </S.ProjectsGrid>
-        </S.ProjectsSection>
+        </Reveal>
       </S.Container>
     </>
   );

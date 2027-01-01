@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { peoplePages } from "@/content/site";
 import { useT } from "@/lib/i18n";
+import { keepScrollOnNavigate } from "@/components/ui/ScrollToTop";
 
 /*
   탭을 누르면 페이지가 이동하면서 이 컴포넌트도 다시 마운트된다.
@@ -39,7 +40,13 @@ export default function PeopleTabs() {
         <Thumb $index={thumb} $visible={thumb >= 0} aria-hidden />
 
         {peoplePages.map((page, i) => (
-          <Tab key={page.href} href={page.href} $active={i === index}>
+          <Tab
+            key={page.href}
+            href={page.href}
+            $active={i === index}
+            scroll={false}
+            onClick={() => keepScrollOnNavigate(page.href)}
+          >
             {page.label}
           </Tab>
         ))}

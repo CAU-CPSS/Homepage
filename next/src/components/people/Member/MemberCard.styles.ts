@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
+
 export const Card = styled.article`
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
@@ -10,14 +12,6 @@ export const Card = styled.article`
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: #ffffff;
-  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
 
   @media (max-width: 520px) {
     grid-template-columns: 96px minmax(0, 1fr);
@@ -32,10 +26,10 @@ export const PhotoWrapper = styled.div`
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--surface);
+  ${imageSkeleton}
 `;
 
-export const Photo = styled.img`
+export const Photo = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -86,14 +80,4 @@ export const InterestList = styled.div`
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 12px;
-`;
-
-export const InterestTag = styled.span`
-  padding: 4px 6px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
 `;

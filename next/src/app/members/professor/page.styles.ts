@@ -2,6 +2,9 @@
 
 import styled from "styled-components";
 
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
+
 export const Profile = styled.section`
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -17,6 +20,11 @@ export const Profile = styled.section`
   }
 `;
 
+/* 사진 옆 소개 글: 이름부터 한 줄씩 이어서 나온다 */
+export const Info = styled.div`
+  ${revealChildren("soft", { start: 150, step: 80 })}
+`;
+
 export const PhotoWrapper = styled.div`
   width: 100%;
   max-width: 220px;
@@ -24,10 +32,13 @@ export const PhotoWrapper = styled.div`
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--surface);
+  ${imageSkeleton}
+
+  /* 사진 자체는 다 받은 뒤 나타나므로(FadeImage) 등장 애니메이션은 액자에 건다 */
+  ${revealSelf("soft")}
 `;
 
-export const Photo = styled.img`
+export const Photo = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -79,43 +90,11 @@ export const ContactRow = styled.div`
   margin-top: 22px;
 `;
 
-export const Chip = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--body);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease),
-    background 0.2s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-  }
-`;
-
 export const InterestList = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 16px;
-`;
-
-export const InterestTag = styled.span`
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
 `;
 
 /* ---------------- 약력 섹션 ---------------- */
@@ -129,6 +108,8 @@ export const EntryList = styled.ul<{ $grid?: boolean }>`
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
   }
+
+  ${revealChildren("soft", { start: 100, step: 60 })}
 `;
 
 export const Entry = styled.li<{ $grid?: boolean }>`

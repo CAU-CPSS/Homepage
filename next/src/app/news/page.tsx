@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import { PageContainer } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
 import { newsItems } from "@/content/data";
@@ -25,7 +26,7 @@ export default function NewsPage() {
         {newsItems.length === 0 ? (
           <S.Empty>{t(ui.preparingDesc)}</S.Empty>
         ) : (
-          <S.List>
+          <Reveal as={S.List}>
             {newsItems.map((item) => (
               <S.Item key={item.id} id={item.id}>
                 <S.Date>{item.date}</S.Date>
@@ -36,7 +37,7 @@ export default function NewsPage() {
                 </S.Body>
               </S.Item>
             ))}
-          </S.List>
+          </Reveal>
         )}
       </PageContainer>
     </>

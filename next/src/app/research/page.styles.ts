@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
 import { SectionTitle as BaseSectionTitle } from "@/components/ui/Common.styles";
 
 export const Container = styled.div`
@@ -14,17 +16,13 @@ export const Container = styled.div`
   }
 `;
 
-export const ResearchSection = styled.section<{ $reverse: boolean; $visible: boolean }>`
+export const ResearchSection = styled.section<{ $reverse: boolean }>`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
   gap: 48px;
   margin-bottom: 96px;
   direction: ${({ $reverse }) => ($reverse ? "rtl" : "ltr")};
-
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  transform: translateY(${({ $visible }) => ($visible ? "0" : "28px")});
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 
   > * {
     direction: ltr;
@@ -42,12 +40,19 @@ export const ResearchSection = styled.section<{ $reverse: boolean; $visible: boo
   }
 `;
 
-/* 테두리나 상자 없이 이미지 자체만 두고, 부드러운 그림자로만 띄운다 */
-export const ImageWrapper = styled.div`
+/*
+  테두리나 상자 없이 이미지 자체만 두고, 부드러운 그림자로만 띄운다.
+  좌우가 번갈아 놓이므로 이미지는 자기가 놓인 쪽 바깥에서 들어온다.
+*/
+export const ImageWrapper = styled.div<{ $from: "left" | "right" }>`
   aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  ${imageSkeleton}
+
+  ${({ $from }) => revealSelf($from)}
 `;
 
-export const Image = styled.img`
+export const Image = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -58,14 +63,17 @@ export const Image = styled.img`
     0 18px 40px -12px rgba(16, 24, 40, 0.18);
 `;
 
-export const Content = styled.div``;
+/* 이미지가 들어오는 동안 글은 라벨부터 한 줄씩 뒤따른다 */
+export const Content = styled.div`
+  ${revealChildren("soft", { start: 200, step: 80 })}
+`;
 
 export const IndexLabel = styled.span`
   font-family: var(--font-montserrat), sans-serif;
   display: block;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--navy-600);
 `;
@@ -94,16 +102,6 @@ export const Keywords = styled.div`
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 18px;
-`;
-
-export const Keyword = styled.span`
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
 `;
 
 export const Divider = styled.hr`
@@ -138,6 +136,8 @@ export const SectionTitle = styled(BaseSectionTitle)`
   text-transform: uppercase;
   color: var(--ink);
   text-align: center;
+
+  ${revealSelf("soft")}
 `;
 
 export const SectionLead = styled.p`
@@ -147,6 +147,8 @@ export const SectionLead = styled.p`
   line-height: 1.75;
   color: var(--muted);
   text-align: center;
+
+  ${revealSelf("soft", 100)}
 `;
 
 export const ProjectsGrid = styled.div`
@@ -157,4 +159,6 @@ export const ProjectsGrid = styled.div`
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
   }
+
+  ${revealChildren("up", { start: 220, step: 110 })}
 `;

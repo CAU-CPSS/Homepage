@@ -1,16 +1,12 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import ListSection from "@/components/ui/ListSection";
 import MemberCard, { type MemberData } from "@/components/people/Member/MemberCard";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import members from "@/data/members.json";
 import * as S from "./page.styles";
-import {
-  PageContainer,
-  SectionCount,
-  SectionHeader,
-  SectionLabel,
-} from "@/components/ui/Common.styles";
+import { PageContainer } from "@/components/ui/Common.styles";
 import { useT, type Localized } from "@/lib/i18n";
 
 // 교수 프로필은 /members/professor 로 분리되어 있어 여기서는 제외한다.
@@ -36,18 +32,18 @@ export default function MembersPage() {
           if (!items?.length) return null;
 
           return (
-            <S.Section key={section.key}>
-              <SectionHeader>
-                <SectionLabel>{t(section.label)}</SectionLabel>
-                <SectionCount>{items.length}</SectionCount>
-              </SectionHeader>
-
+            <ListSection
+              key={section.key}
+              label={t(section.label)}
+              count={items.length}
+              compact
+            >
               <S.Grid $single={items.length === 1}>
                 {items.map((member) => (
                   <MemberCard key={member.name.en} member={member} />
                 ))}
               </S.Grid>
-            </S.Section>
+            </ListSection>
           );
         })}
       </PageContainer>

@@ -4,13 +4,10 @@ import { MdOutlineEmail } from "react-icons/md";
 import { FiExternalLink } from "react-icons/fi";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
+import ListSection from "@/components/ui/ListSection";
 import PeopleTabs from "@/components/people/PeopleTabs";
-import {
-  PageContainer,
-  Section,
-  SectionHeader,
-  SectionLabel,
-} from "@/components/ui/Common.styles";
+import { Chip, PageContainer, Tag } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
 import { professor, type ProfileEntry } from "@/content/data";
 import { useT, type Localized } from "@/lib/i18n";
@@ -56,7 +53,7 @@ export default function ProfessorPage() {
       <PageContainer>
         <PeopleTabs />
 
-        <S.Profile>
+        <Reveal as={S.Profile}>
           <S.PhotoWrapper>
             <S.Photo
               src={`/images/members/${professor.photo}`}
@@ -64,7 +61,7 @@ export default function ProfessorPage() {
             />
           </S.PhotoWrapper>
 
-          <div>
+          <S.Info>
             <S.Name>
               {t(professor.name)}
               <S.NameSub>{t(professor.nameSub)}</S.NameSub>
@@ -76,13 +73,13 @@ export default function ProfessorPage() {
 
             <S.ContactRow>
               {professor.emails.map((email) => (
-                <S.Chip key={email} href={`mailto:${email}`}>
+                <Chip key={email} href={`mailto:${email}`}>
                   <MdOutlineEmail size={15} />
                   {email}
-                </S.Chip>
+                </Chip>
               ))}
               {professor.links.map((link) => (
-                <S.Chip
+                <Chip
                   key={link.href}
                   href={link.href}
                   target="_blank"
@@ -90,31 +87,27 @@ export default function ProfessorPage() {
                 >
                   <FiExternalLink size={14} />
                   {link.label}
-                </S.Chip>
+                </Chip>
               ))}
             </S.ContactRow>
 
             <S.InterestList>
               {professor.interests.map((interest) => (
-                <S.InterestTag key={interest}>{interest}</S.InterestTag>
+                <Tag key={interest}>{interest}</Tag>
               ))}
             </S.InterestList>
-          </div>
-        </S.Profile>
+          </S.Info>
+        </Reveal>
 
         {professor.sections.map((section) => {
           const grid = section.layout === "grid";
 
           return (
-            <Section key={section.id} id={section.id}>
-              <SectionHeader>
-                <SectionLabel>{t(section.label)}</SectionLabel>
-              </SectionHeader>
-
+            <ListSection key={section.id} id={section.id} label={t(section.label)}>
               <S.EntryList $grid={grid}>
                 {section.entries.map((entry, i) => renderEntry(entry, i, grid))}
               </S.EntryList>
-            </Section>
+            </ListSection>
           );
         })}
       </PageContainer>
