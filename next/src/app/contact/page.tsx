@@ -3,6 +3,7 @@
 import { MdOutlineEmail, MdOutlineLocationOn, MdOutlinePhone } from "react-icons/md";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import * as S from "./page.styles";
 import { PageContainer } from "@/components/ui/Common.styles";
 import { site } from "@/content/site";
@@ -89,7 +90,7 @@ export default function ContactPage() {
       <Header title="Contact" description={t(COPY.headerDesc)} />
 
       <PageContainer>
-        <S.Top>
+        <Reveal as={S.Top}>
           <S.MapBox>
             <iframe
               title="CPSS Lab location"
@@ -125,10 +126,10 @@ export default function ContactPage() {
               </S.EmailChips>
             </S.EmailBlock>
           </S.ContactBox>
-        </S.Top>
+        </Reveal>
 
         <S.Sections>
-          <S.Section>
+          <Reveal as={S.Section}>
             <S.SectionTitle>{t(COPY.gradTitle)}</S.SectionTitle>
             <S.Desc>{t(COPY.gradDesc)}</S.Desc>
 
@@ -147,9 +148,9 @@ export default function ContactPage() {
             </S.InfoGrid>
 
             <S.Footnote>{t(COPY.gradFootnote)}</S.Footnote>
-          </S.Section>
+          </Reveal>
 
-          <S.Section>
+          <Reveal as={S.Section}>
             <S.SectionTitle>{t(COPY.ugTitle)}</S.SectionTitle>
             <S.Desc>{t(COPY.ugDesc)}</S.Desc>
 
@@ -166,10 +167,10 @@ export default function ContactPage() {
                 {t(COPY.certificateAfter)}
               </S.InfoValue>
             </S.InfoGrid>
-          </S.Section>
+          </Reveal>
         </S.Sections>
 
-        <S.UpdateNote>{t(COPY.lastUpdate)}</S.UpdateNote>
+        <Reveal as={S.UpdateNote}>{t(COPY.lastUpdate)}</Reveal>
       </PageContainer>
     </>
   );

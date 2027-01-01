@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import { PageContainer } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
 import { newsItems } from "@/content/data";
@@ -27,14 +28,14 @@ export default function NewsPage() {
         ) : (
           <S.List>
             {newsItems.map((item) => (
-              <S.Item key={item.id} id={item.id}>
+              <Reveal as={S.Item} key={item.id} id={item.id}>
                 <S.Date>{item.date}</S.Date>
 
                 <S.Body>
                   <S.Title>{t(item.title)}</S.Title>
                   <S.Text>{t(item.body)}</S.Text>
                 </S.Body>
-              </S.Item>
+              </Reveal>
             ))}
           </S.List>
         )}

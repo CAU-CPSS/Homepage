@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import MemberCard, { type MemberData } from "@/components/people/Member/MemberCard";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import members from "@/data/members.json";
@@ -36,7 +37,7 @@ export default function MembersPage() {
           if (!items?.length) return null;
 
           return (
-            <S.Section key={section.key}>
+            <Reveal as={S.Section} key={section.key}>
               <SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
@@ -47,7 +48,7 @@ export default function MembersPage() {
                   <MemberCard key={member.name.en} member={member} />
                 ))}
               </S.Grid>
-            </S.Section>
+            </Reveal>
           );
         })}
       </PageContainer>

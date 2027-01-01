@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import publications from "@/data/publications.json";
 import * as S from "./page.styles";
 import {
@@ -57,7 +58,7 @@ export default function PublicationsPage() {
           if (!items?.length) return null;
 
           return (
-            <S.Section key={section.key}>
+            <Reveal as={S.Section} key={section.key}>
               <SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
@@ -74,7 +75,7 @@ export default function PublicationsPage() {
                   </S.Item>
                 ))}
               </S.List>
-            </S.Section>
+            </Reveal>
           );
         })}
       </PageContainer>

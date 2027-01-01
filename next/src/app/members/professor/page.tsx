@@ -4,6 +4,7 @@ import { MdOutlineEmail } from "react-icons/md";
 import { FiExternalLink } from "react-icons/fi";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import {
   PageContainer,
@@ -56,7 +57,7 @@ export default function ProfessorPage() {
       <PageContainer>
         <PeopleTabs />
 
-        <S.Profile>
+        <Reveal as={S.Profile}>
           <S.PhotoWrapper>
             <S.Photo
               src={`/images/members/${professor.photo}`}
@@ -100,13 +101,13 @@ export default function ProfessorPage() {
               ))}
             </S.InterestList>
           </div>
-        </S.Profile>
+        </Reveal>
 
         {professor.sections.map((section) => {
           const grid = section.layout === "grid";
 
           return (
-            <Section key={section.id} id={section.id}>
+            <Reveal as={Section} key={section.id} id={section.id}>
               <SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
               </SectionHeader>
@@ -114,7 +115,7 @@ export default function ProfessorPage() {
               <S.EntryList $grid={grid}>
                 {section.entries.map((entry, i) => renderEntry(entry, i, grid))}
               </S.EntryList>
-            </Section>
+            </Reveal>
           );
         })}
       </PageContainer>

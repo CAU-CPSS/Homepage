@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import Header from "@/components/layout/Header";
+import Reveal from "@/components/ui/Reveal";
 import AlumniCard, { type AlumniData } from "@/components/people/Alumni/AlumniCard";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import alumni from "@/data/alumni.json";
@@ -64,7 +65,7 @@ export default function AlumniPage() {
             .map(({ item }) => item);
 
           return (
-            <S.Section key={section.key}>
+            <Reveal as={S.Section} key={section.key}>
               <SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
@@ -92,7 +93,7 @@ export default function AlumniPage() {
                   <AlumniCard key={`${a.name.en}-${a.year}`} alumni={a} />
                 ))}
               </S.Grid>
-            </S.Section>
+            </Reveal>
           );
         })}
       </PageContainer>
