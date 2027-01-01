@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 
-import { SectionHeader } from "@/components/ui/Common.styles";
+import { SectionHeader as BaseSectionHeader } from "@/components/ui/Common.styles";
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
 
 export const Section = styled.section`
@@ -11,10 +11,11 @@ export const Section = styled.section`
   &:last-child {
     margin-bottom: 0;
   }
+`;
 
-  ${SectionHeader} {
-    ${revealSelf("soft")}
-  }
+/* 섹션(<Reveal>)이 드러나면 제목이 먼저 나온다 */
+export const SectionHeader = styled(BaseSectionHeader)`
+  ${revealSelf("soft")}
 `;
 
 /* 글 목록: 줄이 많으므로 짧게 떠오르고 간격도 촘촘하게 */

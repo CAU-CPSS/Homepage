@@ -8,7 +8,6 @@ import Reveal from "@/components/ui/Reveal";
 import PeopleTabs from "@/components/people/PeopleTabs";
 import {
   PageContainer,
-  SectionHeader,
   SectionLabel,
 } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
@@ -64,7 +63,7 @@ export default function ProfessorPage() {
             />
           </S.PhotoWrapper>
 
-          <div>
+          <S.Info>
             <S.Name>
               {t(professor.name)}
               <S.NameSub>{t(professor.nameSub)}</S.NameSub>
@@ -99,7 +98,7 @@ export default function ProfessorPage() {
                 <S.InterestTag key={interest}>{interest}</S.InterestTag>
               ))}
             </S.InterestList>
-          </div>
+          </S.Info>
         </Reveal>
 
         {professor.sections.map((section) => {
@@ -107,9 +106,9 @@ export default function ProfessorPage() {
 
           return (
             <Reveal as={S.Section} key={section.id} id={section.id}>
-              <SectionHeader>
+              <S.SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
-              </SectionHeader>
+              </S.SectionHeader>
 
               <S.EntryList $grid={grid}>
                 {section.entries.map((entry, i) => renderEntry(entry, i, grid))}

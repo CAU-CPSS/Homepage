@@ -11,7 +11,6 @@ import * as S from "./page.styles";
 import {
   PageContainer,
   SectionCount,
-  SectionHeader,
   SectionLabel,
 } from "@/components/ui/Common.styles";
 import { useT, type Localized } from "@/lib/i18n";
@@ -66,7 +65,7 @@ export default function AlumniPage() {
 
           return (
             <Reveal as={S.Section} key={section.key}>
-              <SectionHeader>
+              <S.SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
 
@@ -86,7 +85,7 @@ export default function AlumniPage() {
                     </option>
                   ))}
                 </S.SortSelect>
-              </SectionHeader>
+              </S.SectionHeader>
 
               <S.Grid>
                 {sorted.map((a) => (

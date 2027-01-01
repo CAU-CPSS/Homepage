@@ -9,7 +9,6 @@ import * as S from "./page.styles";
 import {
   PageContainer,
   SectionCount,
-  SectionHeader,
   SectionLabel,
 } from "@/components/ui/Common.styles";
 import { useT, type Localized } from "@/lib/i18n";
@@ -38,10 +37,10 @@ export default function MembersPage() {
 
           return (
             <Reveal as={S.Section} key={section.key}>
-              <SectionHeader>
+              <S.SectionHeader>
                 <SectionLabel>{t(section.label)}</SectionLabel>
                 <SectionCount>{items.length}</SectionCount>
-              </SectionHeader>
+              </S.SectionHeader>
 
               <S.Grid $single={items.length === 1}>
                 {items.map((member) => (
