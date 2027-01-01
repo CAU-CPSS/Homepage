@@ -63,16 +63,6 @@ export const ContactCol = styled.div`
   }
 `;
 
-export const ColTitle = styled.p`
-  font-family: var(--font-montserrat), sans-serif;
-  margin-bottom: 12px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-`;
-
 export const Info = styled.p`
   font-size: 0.85rem;
   line-height: 1.8;
