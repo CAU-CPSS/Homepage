@@ -65,7 +65,7 @@ export const IndexLabel = styled.span`
   display: block;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--navy-600);
 `;

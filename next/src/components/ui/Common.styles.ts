@@ -52,7 +52,7 @@ export const SectionLabel = styled.h2`
   font-family: var(--font-montserrat), var(--font-pretendard), sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--navy-700);
 `;
