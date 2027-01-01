@@ -97,28 +97,6 @@ export const EmailChips = styled.div`
   margin-top: 14px;
 `;
 
-export const EmailChip = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--body);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
-    color 0.2s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-  }
-`;
-
 export const Sections = styled.div`
   border-bottom: 1px solid var(--line);
 `;

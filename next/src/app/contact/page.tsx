@@ -5,7 +5,7 @@ import { MdOutlineEmail, MdOutlineLocationOn, MdOutlinePhone } from "react-icons
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/ui/Reveal";
 import * as S from "./page.styles";
-import { PageContainer } from "@/components/ui/Common.styles";
+import { Chip, PageContainer } from "@/components/ui/Common.styles";
 import { site } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
@@ -118,10 +118,10 @@ export default function ContactPage() {
               <S.EmailNotice>{t(COPY.emailNotice)}</S.EmailNotice>
               <S.EmailChips>
                 {site.emails.map((email) => (
-                  <S.EmailChip key={email} href={`mailto:${email}`}>
+                  <Chip key={email} href={`mailto:${email}`}>
                     <MdOutlineEmail size={15} />
                     {email}
-                  </S.EmailChip>
+                  </Chip>
                 ))}
               </S.EmailChips>
             </S.EmailBlock>

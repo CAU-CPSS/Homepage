@@ -81,13 +81,3 @@ export const InterestList = styled.div`
   gap: 6px;
   margin-top: 12px;
 `;
-
-export const InterestTag = styled.span`
-  padding: 4px 6px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-`;

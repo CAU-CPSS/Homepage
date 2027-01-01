@@ -2,21 +2,7 @@
 
 import styled from "styled-components";
 
-import { SectionHeader as BaseSectionHeader } from "@/components/ui/Common.styles";
-import { revealChildren, revealSelf } from "@/components/ui/Reveal";
-
-export const Section = styled.section`
-  margin-bottom: 56px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-`;
-
-/* 섹션(<Reveal>)이 드러나면 제목이 먼저 나온다 */
-export const SectionHeader = styled(BaseSectionHeader)`
-  ${revealSelf("soft")}
-`;
+import { revealChildren } from "@/components/ui/Reveal";
 
 export const Grid = styled.div`
   display: grid;

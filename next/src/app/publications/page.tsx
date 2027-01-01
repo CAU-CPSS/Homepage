@@ -1,14 +1,10 @@
 "use client";
 
 import Header from "@/components/layout/Header";
-import Reveal from "@/components/ui/Reveal";
+import ListSection from "@/components/ui/ListSection";
 import publications from "@/data/publications.json";
 import * as S from "./page.styles";
-import {
-  PageContainer,
-  SectionCount,
-  SectionLabel,
-} from "@/components/ui/Common.styles";
+import { PageContainer } from "@/components/ui/Common.styles";
 import { useT } from "@/lib/i18n";
 
 interface Publication {
@@ -46,12 +42,7 @@ export default function PublicationsPage() {
           if (!items?.length) return null;
 
           return (
-            <Reveal as={S.Section} key={section.key}>
-              <S.SectionHeader>
-                <SectionLabel>{section.label}</SectionLabel>
-                <SectionCount>{items.length}</SectionCount>
-              </S.SectionHeader>
-
+            <ListSection key={section.key} label={section.label} count={items.length}>
               <S.List>
                 {items.map((pub, i) => (
                   <S.Item key={`${section.key}-${i}`}>
@@ -63,7 +54,7 @@ export default function PublicationsPage() {
                   </S.Item>
                 ))}
               </S.List>
-            </Reveal>
+            </ListSection>
           );
         })}
       </PageContainer>

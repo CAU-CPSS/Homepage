@@ -85,34 +85,36 @@ export const SectionCount = styled.span`
   letter-spacing: 0.05em;
 `;
 
-/** 밝은 배경 카드의 기본형 — 멤버·졸업생·프로젝트 카드가 공유한다. */
-export const Card = styled.div`
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--bg);
-  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 520px) {
-    padding: 20px;
-  }
-`;
-
-/** 회색 배경의 작은 태그 (관심분야·키워드 등) */
+/** 회색 배경의 작은 태그 — 관심분야·연구 키워드 */
 export const Tag = styled.span`
-  display: inline-block;
-  padding: 4px 6px;
+  padding: 4px 8px;
   border-radius: 3px;
   background: var(--surface-2);
   color: var(--body);
   font-size: 11px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
+`;
+
+/** 아이콘이 붙는 둥근 링크 버튼 — 이메일·외부 링크 */
+export const Chip = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--body);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
+    color 0.2s var(--ease);
+
+  &:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 `;

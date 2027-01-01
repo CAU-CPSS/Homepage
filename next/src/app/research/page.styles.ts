@@ -104,16 +104,6 @@ export const Keywords = styled.div`
   margin-top: 18px;
 `;
 
-export const Keyword = styled.span`
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-`;
-
 export const Divider = styled.hr`
   border: none;
   border-top: 1px solid var(--line);

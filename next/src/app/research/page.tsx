@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/ui/Reveal";
 import ProjectCard from "@/components/home/Project/ProjectCard";
+import { Tag } from "@/components/ui/Common.styles";
 import * as S from "./page.styles";
 import { projects, researchAreas } from "@/content/data";
 import { useT } from "@/lib/i18n";
@@ -75,7 +76,7 @@ export default function ResearchPage() {
 
               <S.Keywords>
                 {area.keywords.map((keyword) => (
-                  <S.Keyword key={keyword}>{keyword}</S.Keyword>
+                  <Tag key={keyword}>{keyword}</Tag>
                 ))}
               </S.Keywords>
 

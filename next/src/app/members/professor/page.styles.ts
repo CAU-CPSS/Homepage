@@ -2,10 +2,6 @@
 
 import styled from "styled-components";
 
-import {
-  Section as BaseSection,
-  SectionHeader as BaseSectionHeader,
-} from "@/components/ui/Common.styles";
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
 import FadeImage, { imageSkeleton } from "@/components/ui/FadeImage";
 
@@ -94,28 +90,6 @@ export const ContactRow = styled.div`
   margin-top: 22px;
 `;
 
-export const Chip = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--body);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease),
-    background 0.2s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-  }
-`;
-
 export const InterestList = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -123,24 +97,7 @@ export const InterestList = styled.div`
   margin-top: 16px;
 `;
 
-export const InterestTag = styled.span`
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  color: var(--body);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-`;
-
 /* ---------------- 약력 섹션 ---------------- */
-
-export const Section = BaseSection;
-
-/* 섹션(<Reveal>)이 드러나면 제목이 먼저 나온다 */
-export const SectionHeader = styled(BaseSectionHeader)`
-  ${revealSelf("soft")}
-`;
 
 export const EntryList = styled.ul<{ $grid?: boolean }>`
   list-style: none;
