@@ -10,14 +10,6 @@ export const Card = styled.article`
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: #ffffff;
-  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-
-  &:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
 
   @media (max-width: 520px) {
     padding: 20px;
