@@ -18,10 +18,10 @@ export const SectionHeader = styled(BaseSectionHeader)`
   ${revealSelf("soft")}
 `;
 
-/* 글 목록: 줄이 많으므로 짧게 떠오르고 간격도 촘촘하게 */
+/* News 목록과 같은 모양이므로 움직임도 같게: 왼쪽에서 한 건씩, 섹션 제목 다음에 */
 export const List = styled.ol`
   list-style: none;
-  ${revealChildren("soft", { start: 100, step: 60 })}
+  ${revealChildren("left", { start: 100, step: 110 })}
 `;
 
 export const Item = styled.li`
