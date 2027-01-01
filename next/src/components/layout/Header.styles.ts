@@ -16,7 +16,9 @@ export const Wrapper = styled.header`
     더하면, 눈에 보이는 띠 기준으로는 내용이 아래로 밀려 보인다.
   */
   padding: 128px 28px;
-  background-image: url("/images/header-bg.png");
+  /* 배경 이미지가 오기 전에도 같은 톤이 먼저 보이도록 */
+  background-color: var(--navy-950);
+  background-image: url("/images/header-bg.webp");
   background-size: cover;
   background-position: center;
   overflow: hidden;

@@ -7,6 +7,7 @@ import {
   SectionHeader as BaseSectionHeader,
 } from "@/components/ui/Common.styles";
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+import FadeImage from "@/components/ui/FadeImage";
 
 export const Profile = styled.section`
   display: grid;
@@ -35,16 +36,17 @@ export const PhotoWrapper = styled.div`
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--surface);`;
+  background: var(--surface);
+  /* 사진 자체는 다 받은 뒤 나타나므로(FadeImage) 등장 애니메이션은 액자에 건다 */
+  ${revealSelf("soft")}
+`;
 
-export const Photo = styled.img`
+export const Photo = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
   display: block;
-  /* 액자(테두리)는 그대로 두고 사진만 살짝 줌아웃되며 나타난다 */
-  ${revealSelf("zoom")}
 `;
 
 export const Name = styled.h2`

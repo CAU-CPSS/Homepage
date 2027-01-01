@@ -25,7 +25,7 @@
                 "Mobility Security",
                 "Cyber-Physical Safety & Security"
             ],
-            "photo": "professor.jpg"
+            "photo": "professor.webp"
         }
     ],
     "postdoc": [],
@@ -47,7 +47,7 @@
                 "Cybersecurity",
                 "Data Analysis"
             ],
-            "photo": "phd_ysc.jpg"
+            "photo": "phd_ysc.webp"
         }
     ],
     "master": [
@@ -69,7 +69,7 @@
                 "Cybersecurity",
                 "Natural Language Processing"
             ],
-            "photo": "ms_bho.jpg"
+            "photo": "ms_bho.webp"
         },
         {
             "name": {
@@ -89,7 +89,7 @@
                 "SLM · On-Device AI Security",
                 "Physical AI & CPS Security"
             ],
-            "photo": "ur_mhk.jpg"
+            "photo": "ur_mhk.webp"
         }
     ],
     "undergraduate": [
@@ -111,7 +111,7 @@
                 "Anonymization/De-identification",
                 "Synthetic Data Generation"
             ],
-            "photo": "ur_trk.jpg"
+            "photo": "ur_trk.webp"
         },
         {
             "name": {
@@ -131,7 +131,7 @@
                 "OS Security",
                 "Cyber-Physical System"
             ],
-            "photo": "ur_swl.jpg"
+            "photo": "ur_swl.webp"
         }
     ]
 }

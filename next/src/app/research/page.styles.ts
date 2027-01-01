@@ -3,6 +3,7 @@
 import styled from "styled-components";
 
 import { revealChildren, revealSelf } from "@/components/ui/Reveal";
+import FadeImage from "@/components/ui/FadeImage";
 import { SectionTitle as BaseSectionTitle } from "@/components/ui/Common.styles";
 
 export const Container = styled.div`
@@ -48,7 +49,7 @@ export const ImageWrapper = styled.div<{ $from: "left" | "right" }>`
   ${({ $from }) => revealSelf($from)}
 `;
 
-export const Image = styled.img`
+export const Image = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;

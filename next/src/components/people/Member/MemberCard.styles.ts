@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import FadeImage from "@/components/ui/FadeImage";
+
 export const Card = styled.article`
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
@@ -35,7 +37,7 @@ export const PhotoWrapper = styled.div`
   background: var(--surface);
 `;
 
-export const Photo = styled.img`
+export const Photo = styled(FadeImage)`
   width: 100%;
   height: 100%;
   object-fit: cover;
