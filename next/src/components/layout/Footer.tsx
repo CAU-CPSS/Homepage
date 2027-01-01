@@ -1,14 +1,24 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import * as S from "./Footer.styles";
 import { site } from "@/content/site";
 import { useT } from "@/lib/i18n";
 import { REQUIRED_TAPS, tap, useTapCount } from "@/components/easter-egg/secretTap";
 
+const noopSubscribe = () => () => {};
+
 const Footer = () => {
   const t = useT();
 
   const taps = useTapCount();
+
+  // 정적 빌드 시 연도가 고정되지 않도록 hydration 후 현재 연도로 갱신
+  const year = useSyncExternalStore(
+    noopSubscribe,
+    () => new Date().getFullYear(),
+    () => null,
+  );
 
   return (
     <S.FooterOuter>
@@ -32,7 +42,7 @@ const Footer = () => {
         <S.Divider />
 
         <S.Copyright>
-          © 2026 CPSS Lab. All rights reserved.
+          © <span suppressHydrationWarning>{year ?? new Date().getFullYear()}</span> CPSS Lab. All rights reserved.
           <br />
           Designed by{" "}
           <S.Link_
